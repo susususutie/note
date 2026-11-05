@@ -35,18 +35,20 @@ async function generateNavAndSidebar() {
             continue;
           }
 
-          const cname = cDirName.name.split(".md")[0];
-
           const file = await open(new URL(`../${dirName}/${cDirName.name}`, import.meta.url));
-          const contents = await file.readFile({ encoding: "utf8" });
-          const lines = contents.split(/\n+/);
-          const title = lines[0].split(/#\s+/)[1];
+          try {
+            const contents = await file.readFile({ encoding: "utf8" });
+            const lines = contents.split(/\n+/);
+            const title = lines[0].split(/#\s+/)[1];
+            const cname = cDirName.name.replace(/\.md$/, "");
 
-          sidebarArr.push({
-            text: title,
-            link: cname === "index" ? `/${dirName}/` : `/${dirName}/${cname}`,
-          });
-          await file.close();
+            sidebarArr.push({
+              text: title,
+              link: cname === "index" ? `/${dirName}/` : `/${dirName}/${cname}`,
+            });
+          } finally {
+            await file.close();
+          }
         }
       }
 
