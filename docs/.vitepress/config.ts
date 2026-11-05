@@ -1,6 +1,5 @@
 // import { version } from "../../package.json";
 import { open, opendir } from "node:fs/promises";
-import { env } from "node:process";
 import { URL } from "node:url";
 
 type NavItem = { text: string; activeMatch: string; link: string };
@@ -16,11 +15,6 @@ async function generateNavAndSidebar() {
     // 1. dir
     // 2. not .xx
     if (dirent.isDirectory() && !dirName.startsWith(".") && dirName !== "public") {
-      // 部分还在进行中的文档只在开发时展示
-      if (env.NODE_ENV === "production" && dirName.startsWith("__DEV__")) {
-        continue;
-      }
-
       nav.push({
         text: dirName.toUpperCase(),
         activeMatch: `/${dirName}/`,
@@ -31,10 +25,6 @@ async function generateNavAndSidebar() {
       const cDir = await opendir(new URL(`../${dirName}`, import.meta.url));
       for await (const cDirName of cDir) {
         if (cDirName.isFile() && cDirName.name.endsWith(".md")) {
-          if (env.NODE_ENV === "production" && cDirName.name.startsWith("__DEV__")) {
-            continue;
-          }
-
           const file = await open(new URL(`../${dirName}/${cDirName.name}`, import.meta.url));
           try {
             const contents = await file.readFile({ encoding: "utf8" });
