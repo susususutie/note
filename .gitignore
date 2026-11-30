@@ -17,3 +17,6 @@ TODOs.md
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
+
+# Obsidian 配置仅本地保留
+docs/.obsidian/
