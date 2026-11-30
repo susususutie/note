@@ -1,4 +1,4 @@
-# To be sorted out
+# 平台与环境
 
 待整理的记录笔记
 
@@ -41,7 +41,7 @@ echo $PATH
 在.zshrc 中添加一行, 用于在.zshrc 生效时自动往$PATH 上追加新的变量, 注意下方的/mnt/c...路径是宿主 windows 上 vscode 的路径, 具体可以查看 windows 的环境变量
 
 ```bash
-export PATH="$PATH:/mnt/c/Users/sutie/AppData/Local/Programs/Microsoft VS Code/bin"
+export PATH="$PATH:/mnt/c/Users/<user>/AppData/Local/Programs/Microsoft VS Code/bin"
 ```
 
 ### zsh

@@ -1,4 +1,4 @@
-# CSS Property Surport
+# CSS Property Support
 
 检查浏览器是否支持某个 css 特性, 有以下几种方案
 

@@ -24,9 +24,9 @@ mkcert -install
 
 Windows 系统可打开"管理用户证书"功能, 查找到 mkcert 的根证书证明操作生效.
 
-![搜索证书](./localhost-https/搜索证书.png)
+![搜索证书](./images/搜索证书.png)
 
-![管理用户证书](./localhost-https/管理用户证书.png)
+![管理用户证书](./images/管理用户证书.png)
 
 ## 生成自签证书
 
@@ -42,7 +42,7 @@ mkcert localhost 127.0.0.1 ::1
 
 成功生成了 localhost+2.pem 证书文件和 localhost+2-key.pem 私钥文件
 
-![生成文件](./localhost-https/pem文件.png)
+![生成文件](./images/pem文件.png)
 
 ## 使用证书文件
 
@@ -78,7 +78,7 @@ mkcert localhost 127.0.0.1 ::1
 
 ## 配置后的效果
 
-![配置完成后](./localhost-https/配置完成后.png)
+![配置完成后](./images/配置完成后.png)
 
 ## ref
 

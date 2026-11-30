@@ -6,7 +6,7 @@
 
 打开 "设备管理器" 确认 "虚拟化" 已开启, 若未开启, 需在 Bios 设置中开启虚拟化, 各设备的 Bios 设置不同, 此处请自行搜索.
 
-![check-vm](./wsl-in-fed/check-vm.png)
+![check-vm](./images/check-vm.png)
 
 ### 2. Windows 启用相应功能
 
@@ -16,7 +16,7 @@
 
 _注意: 你也可以直接搜索 "启用或关闭 Windows 功能", 在操作面板中勾选 "适用于 Linux 的 Windows 子系统" 和 "虚拟机平台"_
 
-![enable-windows-function](./wsl-in-fed/enable-windows-function.png)
+![enable-windows-function](./images/enable-windows-function.png)
 
 下载 Linux 内核更新包 [https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi), 若为 Windows11 系统可跳过该步.
 
@@ -30,25 +30,25 @@ _注意: 更多命令可输入 `wsl --help` 查看_
 
 在 Windows 终端输入命令 `wsl --list --online`, 查看所有可安装的 Linux 发行版
 
-![wsl--install](./wsl-in-fed/wsl--list--online.png)
+![wsl--install](./images/wsl--list--online.png)
 
 通过 `wsl --install <name>` 命令安装指定发行版, 按提示设置用户名, 密码后等待安装完成即可
 
-![wsl--install](./wsl-in-fed/wsl--install.png)
+![wsl--install](./images/wsl--install.png)
 
 安装好之后通过命令 `wsl --list` 即可查看本地安装的所有 Linux 子系统
 
-![wsl--list](./wsl-in-fed/wsl--list.png)
+![wsl--list](./images/wsl--list.png)
 
 ### 4. 安装配置 Windows 终端
 
 1. 在应用商店搜索安装 `Windows Terminal` 作为默认终端
-   ![terminal-setting](./wsl-in-fed/terminal-setting.png)
+   ![terminal-setting](./images/terminal-setting.png)
 
 2. 点击添加配置文件, 复制一份对应 Linux 发行版的配置文件
-   ![terminal-new-tab](./wsl-in-fed/terminal-new-tab.png)
+   ![terminal-new-tab](./images/terminal-new-tab.png)
 
 3. 通过下拉框新建一个标签页打开对应终端
-   ![terminal-kali-linux](./wsl-in-fed/terminal-kali-linux.png)
+   ![terminal-kali-linux](./images/terminal-kali-linux.png)
 
 之后便可以正常安装`Git`, `nvm` 等工具配置前端环境了

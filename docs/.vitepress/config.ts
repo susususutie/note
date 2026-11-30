@@ -5,45 +5,61 @@ import { URL } from "node:url";
 type NavItem = { text: string; activeMatch: string; link: string };
 type SidebarItem = { text: string; link: string };
 
+// 导航文字去掉编号，链接保留编号
+const stripOrderPrefix = (s: string) => s.replace(/^\d{2}-/, "");
+
 async function generateNavAndSidebar() {
   const nav: NavItem[] = [];
   const sidebar: Record<string, SidebarItem[]> = {};
 
   const dir = await opendir(new URL("../", import.meta.url));
+  const dirNames: string[] = [];
   for await (const dirent of dir) {
-    const dirName = dirent.name;
     // 1. dir
     // 2. not .xx
-    if (dirent.isDirectory() && !dirName.startsWith(".") && dirName !== "public") {
-      nav.push({
-        text: dirName.toUpperCase(),
-        activeMatch: `/${dirName}/`,
-        link: `/${dirName}/`,
-      });
-
-      const sidebarArr: SidebarItem[] = [];
-      const cDir = await opendir(new URL(`../${dirName}`, import.meta.url));
-      for await (const cDirName of cDir) {
-        if (cDirName.isFile() && cDirName.name.endsWith(".md")) {
-          const file = await open(new URL(`../${dirName}/${cDirName.name}`, import.meta.url));
-          try {
-            const contents = await file.readFile({ encoding: "utf8" });
-            const lines = contents.split(/\n+/);
-            const title = lines[0].split(/#\s+/)[1];
-            const cname = cDirName.name.replace(/\.md$/, "");
-
-            sidebarArr.push({
-              text: title,
-              link: cname === "index" ? `/${dirName}/` : `/${dirName}/${cname}`,
-            });
-          } finally {
-            await file.close();
-          }
-        }
-      }
-
-      sidebar[`/${dirName}/`] = sidebarArr;
+    if (dirent.isDirectory() && !dirent.name.startsWith(".") && dirent.name !== "public") {
+      dirNames.push(dirent.name);
     }
+  }
+  dirNames.sort((a, b) => a.localeCompare(b));
+
+  for (const dirName of dirNames) {
+    nav.push({
+      text: stripOrderPrefix(dirName).toUpperCase(),
+      activeMatch: `/${dirName}/`,
+      link: `/${dirName}/`,
+    });
+
+    const fileNames: string[] = [];
+    const cDir = await opendir(new URL(`../${dirName}`, import.meta.url));
+    for await (const cDirName of cDir) {
+      if (cDirName.isFile() && cDirName.name.endsWith(".md")) fileNames.push(cDirName.name);
+    }
+    fileNames.sort((a, b) => {
+      if (a === "index.md") return -1;
+      if (b === "index.md") return 1;
+      return a.localeCompare(b);
+    });
+
+    const sidebarArr: SidebarItem[] = [];
+    for (const fileName of fileNames) {
+      const file = await open(new URL(`../${dirName}/${fileName}`, import.meta.url));
+      try {
+        const contents = await file.readFile({ encoding: "utf8" });
+        const lines = contents.split(/\n+/);
+        const title = lines[0].split(/#\s+/)[1];
+        const cname = fileName.replace(/\.md$/, "");
+
+        sidebarArr.push({
+          text: title,
+          link: cname === "index" ? `/${dirName}/` : `/${dirName}/${cname}`,
+        });
+      } finally {
+        await file.close();
+      }
+    }
+
+    sidebar[`/${dirName}/`] = sidebarArr;
   }
 
   return { nav, sidebar };

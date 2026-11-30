@@ -1,4 +1,4 @@
-# NLP
+# AI
 
 自然语言处理(Natural Language Processing, aka NLP)是人工智能和语言学领域的分支学科。此领域探讨如何处理及运用自然语言；自然语言处理包括认知、理解、生成等部分。
 
